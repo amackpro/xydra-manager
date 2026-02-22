@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\xydra.ico</ApplicationIcon>
+    <AssemblyName>Xydra</AssemblyName>
+    <RootNamespace>Xydra</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    
+    <!-- Version info -->
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Company>Xydra</Company>
+    <Product>Xydra Manager</Product>
+    <Description>A modern, multi-threaded download manager</Description>
+    <Copyright>Copyright © 2025 Xydra</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Xydra.Core\Xydra.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\xydra.ico" />
+    <Resource Include="Assets\xydra_logo.png" />
+    <Resource Include="Assets\xydra_full_logo.png" />
+    <Resource Include="Assets\xydra_16.png" />
+    <Resource Include="Assets\xydra_32.png" />
+    <Resource Include="Assets\xydra_48.png" />
+    <Resource Include="Assets\xydra_64.png" />
+    <Resource Include="Assets\xydra_128.png" />
+    <Resource Include="Assets\xydra_256.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\xydra.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\xydra_logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,157 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- WinUI 3 Light Theme Colors -->
+    
+    <!-- Background Colors -->
+    <Color x:Key="SystemBackgroundColor">#f3f3f3</Color>
+    <Color x:Key="SystemBackgroundAltColor">#ffffff</Color>
+    <Color x:Key="LayerFillColorDefault">#ffffff</Color>
+    <Color x:Key="LayerFillColorAlt">#f9f9f9</Color>
+    <Color x:Key="CardBackgroundColor">#ffffff</Color>
+    <Color x:Key="CardBackgroundHoverColor">#f6f6f6</Color>
+    <Color x:Key="CardBackgroundPressedColor">#f0f0f0</Color>
+    
+    <!-- Surface Colors -->
+    <Color x:Key="SolidBackgroundFillColorBase">#f3f3f3</Color>
+    <Color x:Key="SolidBackgroundFillColorSecondary">#eeeeee</Color>
+    <Color x:Key="SolidBackgroundFillColorTertiary">#f9f9f9</Color>
+    <Color x:Key="SolidBackgroundFillColorQuarternary">#ffffff</Color>
+    
+    <!-- Accent Colors -->
+    <Color x:Key="AccentColor">#0078d4</Color>
+    <Color x:Key="AccentColorLight1">#0088e8</Color>
+    <Color x:Key="AccentColorLight2">#0099ff</Color>
+    <Color x:Key="AccentColorDark1">#006cbd</Color>
+    <Color x:Key="AccentColorDark2">#005ea6</Color>
+    
+    <!-- Text Colors -->
+    <Color x:Key="TextFillColorPrimary">#1a1a1a</Color>
+    <Color x:Key="TextFillColorSecondary">#5c5c5c</Color>
+    <Color x:Key="TextFillColorTertiary">#8a8a8a</Color>
+    <Color x:Key="TextFillColorDisabled">#a0a0a0</Color>
+    
+    <!-- Control Colors -->
+    <Color x:Key="ControlFillColorDefault">#ffffff</Color>
+    <Color x:Key="ControlFillColorSecondary">#f9f9f9</Color>
+    <Color x:Key="ControlFillColorTertiary">#f0f0f0</Color>
+    <Color x:Key="ControlFillColorDisabled">#f3f3f3</Color>
+    <Color x:Key="ControlFillColorInputActive">#ffffff</Color>
+    
+    <!-- Border Colors -->
+    <Color x:Key="ControlStrokeColorDefault">#d6d6d6</Color>
+    <Color x:Key="ControlStrokeColorSecondary">#e0e0e0</Color>
+    <Color x:Key="SurfaceStrokeColorDefault">#e6e6e6</Color>
+    <Color x:Key="DividerStrokeColorDefault">#e8e8e8</Color>
+    
+    <!-- Status Colors -->
+    <Color x:Key="SystemSuccessColor">#107c10</Color>
+    <Color x:Key="SystemCautionColor">#ca5010</Color>
+    <Color x:Key="SystemCriticalColor">#c42b1c</Color>
+    <Color x:Key="SystemInfoColor">#0078d4</Color>
+    
+    <!-- Selection Colors -->
+    <Color x:Key="SubtleFillColorHover">#0a000000</Color>
+    <Color x:Key="SubtleFillColorPressed">#08000000</Color>
+    <Color x:Key="SubtleFillColorSelected">#0d000000</Color>
+    
+    <!-- ==================== BRUSHES ==================== -->
+    
+    <!-- Background Brushes -->
+    <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="{StaticResource SystemBackgroundColor}"/>
+    <SolidColorBrush x:Key="ApplicationBackgroundAltBrush" Color="{StaticResource SystemBackgroundAltColor}"/>
+    <SolidColorBrush x:Key="LayerFillBrush" Color="{StaticResource LayerFillColorDefault}"/>
+    <SolidColorBrush x:Key="LayerFillAltBrush" Color="{StaticResource LayerFillColorAlt}"/>
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundColor}"/>
+    <SolidColorBrush x:Key="CardHoverBrush" Color="{StaticResource CardBackgroundHoverColor}"/>
+    <SolidColorBrush x:Key="CardPressedBrush" Color="{StaticResource CardBackgroundPressedColor}"/>
+    
+    <!-- Solid Background Brushes -->
+    <SolidColorBrush x:Key="SolidBackgroundBaseBrush" Color="{StaticResource SolidBackgroundFillColorBase}"/>
+    <SolidColorBrush x:Key="SolidBackgroundSecondaryBrush" Color="{StaticResource SolidBackgroundFillColorSecondary}"/>
+    <SolidColorBrush x:Key="SolidBackgroundTertiaryBrush" Color="{StaticResource SolidBackgroundFillColorTertiary}"/>
+    
+    <!-- Accent Brushes -->
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentLightBrush" Color="{StaticResource AccentColorLight1}"/>
+    <SolidColorBrush x:Key="AccentDarkBrush" Color="{StaticResource AccentColorDark1}"/>
+    
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0078d4" Offset="0"/>
+        <GradientStop Color="#0063b1" Offset="1"/>
+    </LinearGradientBrush>
+    
+    <!-- Text Brushes -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextFillColorPrimary}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextFillColorSecondary}"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextFillColorTertiary}"/>
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="{StaticResource TextFillColorDisabled}"/>
+    
+    <!-- Control Brushes -->
+    <SolidColorBrush x:Key="ControlFillBrush" Color="{StaticResource ControlFillColorDefault}"/>
+    <SolidColorBrush x:Key="ControlFillSecondaryBrush" Color="{StaticResource ControlFillColorSecondary}"/>
+    <SolidColorBrush x:Key="ControlFillTertiaryBrush" Color="{StaticResource ControlFillColorTertiary}"/>
+    <SolidColorBrush x:Key="ControlFillDisabledBrush" Color="{StaticResource ControlFillColorDisabled}"/>
+    <SolidColorBrush x:Key="ControlFillInputActiveBrush" Color="{StaticResource ControlFillColorInputActive}"/>
+    
+    <!-- Border Brushes -->
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlStrokeColorDefault}"/>
+    <SolidColorBrush x:Key="ControlBorderSecondaryBrush" Color="{StaticResource ControlStrokeColorSecondary}"/>
+    <SolidColorBrush x:Key="SurfaceBorderBrush" Color="{StaticResource SurfaceStrokeColorDefault}"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource DividerStrokeColorDefault}"/>
+    
+    <!-- Status Brushes -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SystemSuccessColor}"/>
+    <SolidColorBrush x:Key="CautionBrush" Color="{StaticResource SystemCautionColor}"/>
+    <SolidColorBrush x:Key="CriticalBrush" Color="{StaticResource SystemCriticalColor}"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource SystemInfoColor}"/>
+    
+    <!-- Subtle Brushes -->
+    <SolidColorBrush x:Key="SubtleHoverBrush" Color="{StaticResource SubtleFillColorHover}"/>
+    <SolidColorBrush x:Key="SubtlePressedBrush" Color="{StaticResource SubtleFillColorPressed}"/>
+    <SolidColorBrush x:Key="SubtleSelectedBrush" Color="{StaticResource SubtleFillColorSelected}"/>
+    
+    <!-- ==================== LEGACY BRUSH MAPPINGS ==================== -->
+    <!-- These map old brush names to new WinUI 3 equivalents for compatibility -->
+    
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource SystemBackgroundColor}"/>
+    <SolidColorBrush x:Key="BackgroundAltBrush" Color="{StaticResource SystemBackgroundAltColor}"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource LayerFillColorDefault}"/>
+    <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardBackgroundColor}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource ControlStrokeColorDefault}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentColorLight1}"/>
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextFillColorPrimary}"/>
+    <SolidColorBrush x:Key="TextDimBrush" Color="{StaticResource TextFillColorSecondary}"/>
+    <SolidColorBrush x:Key="SuccessColorBrush" Color="{StaticResource SystemSuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource SystemCautionColor}"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource SystemCriticalColor}"/>
+    <SolidColorBrush x:Key="SelectedBrush" Color="{StaticResource SubtleFillColorSelected}"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource SubtleFillColorHover}"/>
+    
+    <!-- Window Background Gradient (subtle for light mode) -->
+    <LinearGradientBrush x:Key="WindowBackgroundGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#f5f5f5" Offset="0"/>
+        <GradientStop Color="#fafafa" Offset="0.5"/>
+        <GradientStop Color="#f0f0f0" Offset="1"/>
+    </LinearGradientBrush>
+    
+    <!-- Progress Bar Background -->
+    <SolidColorBrush x:Key="ProgressBackgroundBrush" Color="#e0e0e0"/>
+    <SolidColorBrush x:Key="ProgressForegroundBrush" Color="{StaticResource AccentColor}"/>
+    
+    <!-- Scrollbar -->
+    <SolidColorBrush x:Key="ScrollBarThumbBrush" Color="#c0c0c0"/>
+    <SolidColorBrush x:Key="ScrollBarThumbHoverBrush" Color="#a0a0a0"/>
+    <SolidColorBrush x:Key="ScrollBarTrackBrush" Color="Transparent"/>
+    
+    <!-- Context Menu Colors -->
+    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#ffffff"/>
+    <SolidColorBrush x:Key="MenuBorderBrush" Color="#e0e0e0"/>
+    <SolidColorBrush x:Key="MenuItemHoverBrush" Color="#f0f0f0"/>
+    <SolidColorBrush x:Key="MenuItemPressedBrush" Color="#e8e8e8"/>
+    <SolidColorBrush x:Key="MenuSeparatorBrush" Color="#e8e8e8"/>
+    
+    <!-- Card Shadow (lighter for light mode) -->
+    <Color x:Key="CardShadowColor">#20000000</Color>
+    
+</ResourceDictionary>

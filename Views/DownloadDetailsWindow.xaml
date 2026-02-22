@@ -1,0 +1,428 @@
+<Window x:Class="Xydra.Views.DownloadDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:Xydra.Converters"
+        Title="Download Details" 
+        Height="720" Width="780"
+        MinHeight="600" MinWidth="650"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        
+        <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#00d4aa" Offset="0"/>
+            <GradientStop Color="#0ea5e9" Offset="1"/>
+        </LinearGradientBrush>
+        
+        <SolidColorBrush x:Key="CyanAccent" Color="#06b6d4"/>
+        <SolidColorBrush x:Key="RedAccent" Color="#ef4444"/>
+    </Window.Resources>
+
+    <Border CornerRadius="16" Background="{DynamicResource WindowBackgroundGradient}" BorderThickness="1" BorderBrush="{DynamicResource SurfaceBorderBrush}">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="30" Opacity="0.5" ShadowDepth="0"/>
+        </Border.Effect>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Grid Grid.Row="0" Margin="24,16,24,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📊" FontSize="24" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Download Details" FontSize="20" FontWeight="Bold" 
+                               Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Click="MinimizeButton_Click" Cursor="Hand" Margin="0,0,4,0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Width="32" Height="32">
+                                    <TextBlock Text="─" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" 
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#ffffff20"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Click="CloseButton_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Width="32" Height="32">
+                                    <TextBlock Text="✕" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" 
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#ef4444"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="24,16,24,0">
+                <StackPanel>
+                    <!-- File Info Header -->
+                    <Border Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- File Icon -->
+                            <Border Background="{DynamicResource LayerFillAltBrush}" CornerRadius="12" Width="64" Height="64" Margin="0,0,20,0">
+                                <TextBlock Text="{Binding FileTypeIcon}" FontSize="32"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            
+                            <!-- File Info -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding FileName}" FontSize="18" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <Border CornerRadius="6" Padding="10,4" Background="{DynamicResource AccentBrush}">
+                                        <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="White" FontWeight="Medium"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding TotalSizeText}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" 
+                                               Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                            <!-- Control Buttons -->
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="ResumeButton" Click="ResumeButton_Click" Cursor="Hand" Margin="0,0,8,0">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{DynamicResource SuccessBrush}" CornerRadius="8" Padding="16,10">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="▶" FontSize="12" Foreground="White" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="Resume" FontSize="13" Foreground="White" FontWeight="Medium"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#16a34a"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                                <Button x:Name="PauseButton" Click="PauseButton_Click" Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{DynamicResource ControlFillTertiaryBrush}" CornerRadius="8" Padding="16,10">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="⏸" FontSize="12" Foreground="White" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="Pause" FontSize="13" Foreground="White" FontWeight="Medium"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#475569"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Progress Stats -->
+                    <Border Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <!-- Stats Grid -->
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="140"/>
+                                    <ColumnDefinition Width="Auto" MinWidth="100"/>
+                                    <ColumnDefinition Width="Auto" MinWidth="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                    <TextBlock Text="Downloaded" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding DownloadedText}" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                                    <TextBlock Text="Speed" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding SpeedText}" FontSize="16" FontWeight="Bold"
+                                               Foreground="{StaticResource CyanAccent}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="0,0,20,0">
+                                    <TextBlock Text="Time Left" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding EtaText}" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="3" HorizontalAlignment="Left">
+                                    <TextBlock Text="Connections" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding ConnectionsText}" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                            
+                            <!-- Progress Bar -->
+                            <Grid x:Name="ProgressBarContainer" Height="12" Margin="0,0,0,12" SizeChanged="ProgressBarContainer_SizeChanged">
+                                <Border Background="{DynamicResource ControlFillTertiaryBrush}" CornerRadius="6"/>
+                                <Border x:Name="ProgressBar" Background="{StaticResource AccentGradient}" 
+                                        CornerRadius="6" HorizontalAlignment="Left" Width="0"/>
+                            </Grid>
+                            <TextBlock Text="{Binding ProgressText}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Speed Graph -->
+                    <Border Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,12">
+                                <TextBlock Text="SPEED HISTORY" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}">
+                                        <Run Text="Peak: "/><Run Text="{Binding PeakSpeedText, Mode=OneWay}" Foreground="{DynamicResource SuccessBrush}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="16,0,0,0">
+                                        <Run Text="Avg: "/><Run Text="{Binding AvgSpeedText, Mode=OneWay}" Foreground="{StaticResource CyanAccent}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                            <Border Background="{DynamicResource LayerFillAltBrush}" CornerRadius="8" Height="100" ClipToBounds="True">
+                                <Canvas x:Name="SpeedGraphCanvas"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Thread Progress -->
+                    <Border Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16"
+                            Visibility="{Binding HasChunks, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="THREAD PROGRESS" FontSize="12" FontWeight="Medium" 
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
+                            <ItemsControl ItemsSource="{Binding Chunks}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="80"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="60"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Ellipse Width="10" Height="10" Fill="{Binding StatusColor}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding ThreadName}" FontSize="13" 
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                            <Grid Grid.Column="2" Height="8" Margin="0,0,12,0">
+                                                <Border Background="{DynamicResource ControlFillTertiaryBrush}" CornerRadius="4"/>
+                                                <Border Background="{Binding ProgressBrush}" CornerRadius="4" HorizontalAlignment="Stretch">
+                                                    <Border.RenderTransform>
+                                                        <ScaleTransform ScaleX="{Binding ProgressPercent}" ScaleY="1"/>
+                                                    </Border.RenderTransform>
+                                                    <Border.RenderTransformOrigin>
+                                                        <Point X="0" Y="0.5"/>
+                                                    </Border.RenderTransformOrigin>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Grid.Column="3" Text="{Binding ProgressText}" FontSize="13" 
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" TextAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- File Details -->
+                    <Border Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="FILE DETAILS" FontSize="12" FontWeight="Medium" 
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
+                            
+                            <!-- URL -->
+                            <TextBlock Text="URL" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Background="{DynamicResource LayerFillAltBrush}" CornerRadius="8" Padding="12,10">
+                                    <TextBlock x:Name="UrlTextBlock" Text="{Binding Url}" FontSize="12" 
+                                               Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                </Border>
+                                <Button Grid.Column="1" Click="CopyUrl_Click" Cursor="Hand" Margin="8,0,0,0">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{DynamicResource ControlFillTertiaryBrush}" CornerRadius="8" Padding="14,10">
+                                                <TextBlock Text="📋 Copy" FontSize="12" Foreground="White"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#475569"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                            
+                            <!-- Save Location -->
+                            <TextBlock Text="Save Location" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Background="{DynamicResource LayerFillAltBrush}" CornerRadius="8" Padding="12,10">
+                                    <TextBlock x:Name="PathTextBlock" Text="{Binding FullPath}" FontSize="12" 
+                                               Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                </Border>
+                                <Button Grid.Column="1" Click="CopyPath_Click" Cursor="Hand" Margin="8,0,0,0">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{DynamicResource ControlFillTertiaryBrush}" CornerRadius="8" Padding="14,10">
+                                                <TextBlock Text="📋 Copy" FontSize="12" Foreground="White"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#475569"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                                <Button Grid.Column="2" Click="OpenFolder_Click" Cursor="Hand" Margin="8,0,0,0">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{DynamicResource AccentBrush}" CornerRadius="8" Padding="14,10">
+                                                <TextBlock Text="📂 Open" FontSize="12" Foreground="White"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#2563eb"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                            
+                            <!-- Extra Details -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Resume Support" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding ResumeText}" Foreground="{Binding ResumeColor}" 
+                                               FontSize="14" FontWeight="Medium" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Status" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource TextPrimaryBrush}" 
+                                               FontSize="14" FontWeight="Medium" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Created" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding CreatedText}" Foreground="{DynamicResource TextPrimaryBrush}" 
+                                               FontSize="14" FontWeight="Medium" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="{DynamicResource CardBackgroundBrush}" Margin="24,16,24,16" CornerRadius="12" Padding="16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="0" Click="RemoveButton_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" Background="{StaticResource RedAccent}" CornerRadius="8" Padding="16,10">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="🗑" FontSize="12" Foreground="White" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Remove" FontSize="13" Foreground="White" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#dc2626"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    
+                    <Button Grid.Column="1" x:Name="UpdateLinkButton" Click="UpdateLinkButton_Click" Cursor="Hand" 
+                            Margin="12,0,0,0" Visibility="Collapsed">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" Background="{DynamicResource AccentBrush}" CornerRadius="8" Padding="16,10">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="🔗" FontSize="12" Foreground="White" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Update Link" FontSize="13" Foreground="White" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#7c3aed"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    
+                    <Button Grid.Column="3" Click="CloseButton_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" Background="{DynamicResource ControlFillTertiaryBrush}" CornerRadius="8" Padding="24,10">
+                                    <TextBlock Text="Close" FontSize="13" Foreground="White" FontWeight="Medium"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#475569"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
