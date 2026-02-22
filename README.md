@@ -156,7 +156,7 @@ Themes can be switched dynamically through `ThemeService`.
 
 ## 📄 License
 
-Specify your project license here.
+MIT License - See [LICENSE](LICENSE) file for details.
 
 ---
 
