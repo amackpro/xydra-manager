@@ -453,6 +453,49 @@
                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                             <Setter Property="Padding" Value="0"/>
                             <Setter Property="Margin" Value="0,0,0,8"/>
+                            <Setter Property="ContextMenu">
+                                <Setter.Value>
+                                    <!-- Bind the ContextMenu to the Window ViewModel (ContextMenu is outside the visual tree) -->
+                                    <ContextMenu DataContext="{Binding DataContext, ElementName=MainWindowRoot}">
+                                        <MenuItem Header="Start/Resume"
+                                                  Command="{Binding StartDownloadCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                  Visibility="{Binding PlacementTarget.DataContext.CanStart, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                                        <MenuItem Header="Pause"
+                                                  Command="{Binding PauseDownloadCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                  Visibility="{Binding PlacementTarget.DataContext.CanPause, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                                        <MenuItem Header="Update Link"
+                                                  Command="{Binding UpdateLinkCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                  Visibility="{Binding PlacementTarget.DataContext.CanUpdateLink, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                                        <Separator/>
+
+                                        <MenuItem Header="Open File"
+                                                  Command="{Binding OpenFileCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                  Visibility="{Binding PlacementTarget.DataContext.IsCompleted, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                                        <MenuItem Header="Open Folder"
+                                                  Command="{Binding OpenFolderCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+
+                                        <MenuItem Header="Details"
+                                                  Command="{Binding ShowDetailsCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+
+                                        <Separator/>
+
+                                        <MenuItem Header="Delete"
+                                                  Command="{Binding DeleteDownloadCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                    </ContextMenu>
+                                </Setter.Value>
+                            </Setter>
+                            <EventSetter Event="PreviewMouseRightButtonDown" Handler="DownloadsListBoxItem_PreviewMouseRightButtonDown"/>
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ListBoxItem">
@@ -480,22 +523,8 @@
                     </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Grid>
-                                <Grid.ContextMenu>
-                                    <ContextMenu>
-                                        <MenuItem Header="Start/Resume" Command="{Binding DataContext.StartDownloadCommand, Source={x:Reference Name=MainWindowRoot}}" CommandParameter="{Binding}" Visibility="{Binding CanStart, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                        <MenuItem Header="Pause" Command="{Binding DataContext.PauseDownloadCommand, Source={x:Reference Name=MainWindowRoot}}" CommandParameter="{Binding}" Visibility="{Binding CanPause, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                        <MenuItem Header="Update Link" Command="{Binding DataContext.UpdateLinkCommand, Source={x:Reference Name=MainWindowRoot}}" CommandParameter="{Binding}" Visibility="{Binding CanUpdateLink, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                        <Separator/>
-                                        <MenuItem Header="Open File" Command="{Binding DataContext.OpenFileCommand, Source={x:Reference Name=MainWindowRoot}}" CommandParameter="{Binding}" Visibility="{Binding IsCompleted, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                        <MenuItem Header="Open Folder" Command="{Binding DataContext.OpenFolderCommand, Source={x:Reference Name=MainWindowRoot}}" CommandParameter="{Binding}"/>
-                                        <MenuItem Header="Details" Command="{Binding DataContext.ShowDetailsCommand, Source={x:Reference Name=MainWindowRoot}}" CommandParameter="{Binding}"/>
-                                        <Separator/>
-                                        <MenuItem Header="Delete" Command="{Binding DataContext.DeleteDownloadCommand, Source={x:Reference Name=MainWindowRoot}}" CommandParameter="{Binding}"/>
-                                    </ContextMenu>
-                                </Grid.ContextMenu>
-                                
-                                <Grid.ColumnDefinitions>
+                            <Grid Background="Transparent">
+<Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="40"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="100"/>

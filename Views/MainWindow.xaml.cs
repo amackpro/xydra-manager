@@ -422,4 +422,20 @@ public partial class MainWindow : Window
         if (eta.TotalHours >= 1) return $"{(int)eta.TotalHours}:{eta.Minutes:D2}:{eta.Seconds:D2}";
         return $"{eta.Minutes:D2}:{eta.Seconds:D2}";
     }
+
+    private void DownloadsListBoxItem_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is not ListBoxItem item)
+            return;
+
+        if (!item.IsSelected)
+        {
+            if (!Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+                DownloadsListBox.SelectedItems.Clear();
+
+            item.IsSelected = true;
+         }
+
+        item.Focus();
+    }
 }
